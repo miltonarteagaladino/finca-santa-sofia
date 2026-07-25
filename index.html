@@ -399,11 +399,11 @@
 
         function showTab(tabId) {
             ['historia', 'guia', 'inventario', 'explora'].forEach(id => {
-                document.getElementById('sec-' + id)?.classList.add('hidden');
-                document.getElementById('tab-' + tabId)?.classList.add('hidden');
+                document.getElementById('tab-' + id)?.classList.add('hidden');
                 document.getElementById('btn-' + id)?.classList.remove('active-tab');
                 document.getElementById('btn-' + id)?.classList.add('text-stone-400');
             });
+            
             const selectedTab = document.getElementById('tab-' + tabId);
             if (selectedTab) selectedTab.classList.remove('hidden');
             
