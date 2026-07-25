@@ -19,13 +19,15 @@
         .card-shadow { box-shadow: 0 10px 40px -15px rgba(74, 55, 40, 0.12); }
         .inventory-list div { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid rgba(74, 55, 40, 0.05); font-size: 0.85rem; }
         .status-badge { background: #E7F5ED; color: #1B5E20; padding: 2px 10px; border-radius: 999px; font-size: 10px; font-weight: 700; }
+        .alert-badge { background: #FDE8E8; color: #9B1C1C; padding: 2px 10px; border-radius: 999px; font-size: 10px; font-weight: 700; }
+        .water-feature { background: linear-gradient(135deg, #0288D1 0%, #01579B 100%); }
     </style>
 </head>
 <body class="pb-24">
 
     <!-- HERO SECTION -->
-    <header class="relative h-[45vh] flex items-end overflow-hidden">
-        <img src="https://a0.muscache.com/im/pictures/d97f0272-0cd0-4ece-bd50-cf19f9a25838.jpg?im_w=1440" alt="Santa Sofía" class="absolute inset-0 w-full h-full object-cover">
+    <header class="relative h-[48vh] flex items-end overflow-hidden">
+        <img src="https://a0.muscache.com/im/pictures/f468142a-f982-4f6f-ad33-352fb4cd5af6.jpg?im_w=1440" alt="Finca Santa Sofía Fachada" class="absolute inset-0 w-full h-full object-cover">
         <div class="absolute inset-0 bg-gradient-to-t from-[#F9F7F2] via-black/30 to-transparent"></div>
         
         <div class="relative z-10 p-8 w-full text-white">
@@ -60,6 +62,11 @@
                 </p>
             </div>
 
+            <!-- FOTO DE LA SALA COLONIAL -->
+            <div class="rounded-[2.5rem] overflow-hidden card-shadow mb-8 border border-stone-100">
+                <img src="https://a0.muscache.com/im/pictures/ba4aa0c9-37c2-4d7d-8c1b-521c696f918f.jpg?im_w=1440" alt="Sala Colonial Santa Sofía" class="w-full h-64 object-cover">
+            </div>
+
             <div class="bg-stone-800 text-stone-100 p-8 rounded-[2.5rem] card-shadow mb-10 relative overflow-hidden text-center">
                 <div class="relative z-10">
                     <h3 class="font-serif text-2xl mb-4 italic text-orange-200">Refugio Ancestral</h3>
@@ -80,23 +87,44 @@
                 <div class="p-7">
                     <div class="flex items-center gap-4 mb-5">
                         <div class="bg-blue-50 p-3 rounded-2xl text-blue-700"><i data-lucide="sun"></i></div>
-                        <h3 class="font-bold text-xl">Agua & Confort</h3>
+                        <h3 class="font-bold text-xl">Agua & Confort Hídrico</h3>
                     </div>
                     
                     <div class="bg-blue-600 text-white p-6 rounded-2xl mb-6 shadow-lg shadow-blue-100 relative">
                         <div class="flex items-center gap-2 mb-2">
                             <i data-lucide="zap" size="18"></i>
-                            <span class="text-xs font-bold uppercase tracking-widest">Sistema Solar Premium</span>
+                            <span class="text-xs font-bold uppercase tracking-widest">Sistema Solar Térmico</span>
                         </div>
-                        <p class="text-[13px] font-semibold leading-relaxed mb-2">Contamos con 300 Litros de agua hirviendo constante.</p>
+                        <p class="text-[13px] font-semibold leading-relaxed mb-2">Capacidad: 350 Litros de agua hirviendo constante.</p>
                         <p class="text-[11px] opacity-90 leading-relaxed">
-                            Funciona perfectamente de noche. Siempre que el sistema se mantenga con llenado constante, retiene una excelente temperatura sin agotarse.
+                            Funciona de forma óptima durante el día y la noche. Mientras el sistema mantenga un flujo de llenado constante, retiene muy buena temperatura para toda la estancia sin agotarse.
                         </p>
                     </div>
 
+                    <!-- PLAN DE CONTINGENCIA DE CORTE DE AGUA -->
+                    <div class="bg-amber-50 p-6 rounded-2xl border border-amber-200 mb-6">
+                        <div class="flex items-center gap-2 mb-3 text-amber-900">
+                            <i data-lucide="droplets" size="18"></i>
+                            <h4 class="text-xs font-bold uppercase tracking-wider">¿Corte de Acueducto? (Plan de Emergencia)</h4>
+                        </div>
+                        <p class="text-xs text-amber-900 leading-relaxed mb-3">
+                            En caso de interrupción en el suministro municipal:
+                        </p>
+                        <ul class="text-[11px] text-amber-900 space-y-2">
+                            <li class="flex items-start gap-2">
+                                <span class="bg-amber-200 text-amber-900 rounded-full w-4 h-4 flex items-center justify-center font-bold text-[10px] shrink-0 mt-0.5">1</span>
+                                <span>Contamos con un <b>tanque de reserva de 1.000 Litros</b> ubicado en el altillo (frente al baño del costado sur). Rinde para una persona a razón de ~100L por día.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="bg-amber-200 text-amber-900 rounded-full w-4 h-4 flex items-center justify-center font-bold text-[10px] shrink-0 mt-0.5">2</span>
+                                <span>Si este tanque del altillo llegase a estar vacío, se debe recoger agua del <b>tanque exterior</b> de la propiedad.</span>
+                            </li>
+                        </ul>
+                    </div>
+
                     <div class="pt-2">
-                        <h4 class="text-[10px] font-bold text-stone-400 uppercase text-center mb-6 tracking-[0.2em]">Respaldo Eléctrico (Uso Específico)</h4>
-                        <p class="text-[11px] text-stone-500 text-center mb-6 px-4 italic">Solo necesario si se agotan los 300L y se requiere agua tibia en alguna ducha específica.</p>
+                        <h4 class="text-[10px] font-bold text-stone-400 uppercase text-center mb-6 tracking-[0.2em]">Respaldo Eléctrico Bosch (Uso Opcional)</h4>
+                        <p class="text-[11px] text-stone-500 text-center mb-6 px-4 italic">Solo necesario si se llegan a agotar los 350L solares y se requiere agua tibia en alguna ducha específica.</p>
                         
                         <div class="flex justify-around items-center mb-8">
                             <div class="flex flex-col items-center">
@@ -133,7 +161,7 @@
                     <h3 class="font-bold text-xl">Calidez de Hogar</h3>
                 </div>
                 <div class="text-sm text-stone-600 space-y-3 mb-6">
-                    <p class="flex items-center gap-2 italic"><i data-lucide="check-circle" size="16" class="text-green-600"></i> Mantenga la puerta cerrada al encender.</p>
+                    <p class="flex items-center gap-2 italic"><i data-lucide="check-circle" size="16" class="text-green-600"></i> Mantenga la puerta de vidrio cerrada al encender.</p>
                     <p class="flex items-center gap-2 italic"><i data-lucide="check-circle" size="16" class="text-green-600"></i> Apáguela totalmente antes de dormir o salir.</p>
                 </div>
                 <div class="bg-orange-50 p-5 rounded-2xl border border-orange-100">
@@ -142,7 +170,7 @@
                         <span class="status-badge">1ER ARRUME INCLUIDO</span>
                     </div>
                     <p class="text-[11px] text-orange-800">
-                        Ofrecemos un arrume de cortesía. El costo de cada arrume adicional es de <b>$12.000</b>.
+                        Ofrecemos un arrume de leña de cortesía. El costo de cada arrume adicional es de <b>$15.000</b>.
                     </p>
                 </div>
             </div>
@@ -249,22 +277,31 @@
 
     </main>
 
-    <!-- COMPROMISO Y REGLAS -->
+    <!-- COMPROMISO Y REGLAS DE CONVIVENCIA -->
     <section class="px-6 my-16">
         <div class="bg-red-50 p-10 rounded-[3rem] border border-red-100 relative overflow-hidden">
-            <h3 class="font-serif text-3xl text-red-900 mb-8 italic text-center text-stone-900">Compromiso de Convivencia</h3>
+            <h3 class="font-serif text-3xl text-red-900 mb-8 italic text-center">Compromiso de Convivencia</h3>
             
             <div class="space-y-8">
                 <div class="flex gap-5">
                     <div class="bg-red-100 w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 shadow-sm"><i data-lucide="dog" class="text-red-900" size="22"></i></div>
                     <div>
-                        <h4 class="text-[10px] font-bold text-red-900 uppercase tracking-widest mb-1">Cuidado de Mascotas</h4>
-                        <p class="text-xs text-red-800 leading-relaxed mb-2 font-medium">
+                        <h4 class="text-[10px] font-bold text-red-900 uppercase tracking-widest mb-1">Cuidado e Higiene de Mascotas</h4>
+                        <p class="text-xs text-red-800 leading-relaxed mb-3 font-medium">
                             Por estrictas razones de higiene, está <b>terminantemente prohibido bañar mascotas en el jacuzzi, las duchas o la tina</b> de la casa. El incumplimiento acarrea una multa de <b>$150.000</b>.
                         </p>
-                        <p class="text-xs text-red-800 leading-relaxed">
+                        <p class="text-xs text-red-800 leading-relaxed mb-3">
                             Mascotas en camas o sofás deben usar obligatoriamente las cobijas de protección provistas.
                         </p>
+                        <!-- REGLA ESPECÍFICA DE LIMPIEZA DE ACCIDENTES DE MASCOTAS -->
+                        <div class="bg-red-100/60 p-4 rounded-xl border border-red-200 text-xs text-red-900 space-y-1">
+                            <p class="font-bold uppercase text-[10px] text-red-950 flex items-center gap-1">
+                                <i data-lucide="alert-triangle" size="14"></i> Protocolo ante accidentes de mascotas:
+                            </p>
+                            <p class="leading-relaxed">
+                                Si una mascota se orina o defeca dentro de la casa, <b>primero debe lavar y refregar la zona con agua y jabón o detergente</b>, y luego usar el trapero para secar. <u>Está prohibido pasar el trapero directamente para secar sin haber lavado primero con jabón</u>.
+                            </p>
+                        </div>
                     </div>
                 </div>
                 
@@ -310,13 +347,19 @@
 
         function showTab(tabId) {
             ['historia', 'guia', 'inventario', 'explora'].forEach(id => {
-                document.getElementById('tab-' + id).classList.add('hidden');
-                document.getElementById('btn-' + id).classList.remove('active-tab');
-                document.getElementById('btn-' + id).classList.add('text-stone-400');
+                document.getElementById('sec-' + id)?.classList.add('hidden');
+                document.getElementById('tab-' + id)?.classList.add('hidden');
+                document.getElementById('btn-' + id)?.classList.remove('active-tab');
+                document.getElementById('btn-' + id)?.classList.add('text-stone-400');
             });
-            document.getElementById('tab-' + tabId).classList.remove('hidden');
-            document.getElementById('btn-' + tabId).classList.add('active-tab');
-            document.getElementById('btn-' + tabId).classList.remove('text-stone-400');
+            const selectedTab = document.getElementById('tab-' + tabId);
+            if (selectedTab) selectedTab.classList.remove('hidden');
+            
+            const selectedBtn = document.getElementById('btn-' + tabId);
+            if (selectedBtn) {
+                selectedBtn.classList.add('active-tab');
+                selectedBtn.classList.remove('text-stone-400');
+            }
             window.scrollTo({top: 0, behavior: 'smooth'});
         }
 
