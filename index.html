@@ -34,8 +34,9 @@
     <!-- HERO SECTION -->
     <header class="relative h-[48vh] flex items-end overflow-hidden img-skeleton">
         <img 
+            id="img-fachada"
             src="fachada.jpeg" 
-            onerror="if (this.src.includes('.jpeg')) { this.src = 'fachada.jpg'; } else { this.onerror = null; this.src = 'https://a0.muscache.com/im/pictures/f468142a-f982-4f6f-ad33-352fb4cd5af6.jpg?im_w=720'; }" 
+            onerror="handleImageError(this, 'fachada')" 
             alt="Finca Santa Sofía Fachada" 
             loading="eager"
             class="absolute inset-0 w-full h-full object-cover transition-opacity duration-500"
@@ -77,8 +78,9 @@
             <!-- FOTO DE LA SALA COLONIAL CROMATIZADA -->
             <div class="rounded-[2.5rem] overflow-hidden card-shadow mb-8 border border-stone-100 img-skeleton">
                 <img 
+                    id="img-sala"
                     src="sala.jpeg" 
-                    onerror="if (this.src.includes('.jpeg')) { this.src = 'sala.jpg'; } else { this.onerror = null; this.src = 'https://a0.muscache.com/im/pictures/ba4aa0c9-37c2-4d7d-8c1b-521c696f918f.jpg?im_w=720'; }" 
+                    onerror="handleImageError(this, 'sala')" 
                     alt="Sala Colonial Santa Sofía" 
                     loading="lazy"
                     class="w-full h-64 object-cover"
@@ -362,6 +364,38 @@
 
     <script>
         lucide.createIcons();
+
+        function handleImageError(img, baseName) {
+            const fallbacks = {
+                fachada: [
+                    'fachada.jpeg',
+                    'fachada.jpg',
+                    'fachada.png',
+                    'Fachada.jpeg',
+                    'Fachada.jpg',
+                    'https://images.unsplash.com/photo-1585544314038-a0d3769d0193?auto=format&fit=crop&q=80&w=1200'
+                ],
+                sala: [
+                    'sala.jpeg',
+                    'sala.jpg',
+                    'sala.png',
+                    'Sala.jpeg',
+                    'Sala.jpg',
+                    'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=1200'
+                ]
+            };
+
+            const list = fallbacks[baseName] || [];
+            let step = parseInt(img.dataset.step || '0', 10);
+            
+            if (step < list.length - 1) {
+                step++;
+                img.dataset.step = step;
+                img.src = list[step];
+            } else {
+                img.onerror = null;
+            }
+        }
 
         function showTab(tabId) {
             ['historia', 'guia', 'inventario', 'explora'].forEach(id => {
