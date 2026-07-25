@@ -13,21 +13,33 @@
         .font-serif { font-family: 'Playfair Display', serif; }
         .active-tab { color: var(--primary) !important; border-bottom: 3px solid var(--primary); }
         .hidden { display: none; }
-        .fade-in { animation: fadeIn 0.6s ease-out; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .fade-in { animation: fadeIn 0.4s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
         .glass-nav { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(12px); }
         .card-shadow { box-shadow: 0 10px 40px -15px rgba(74, 55, 40, 0.12); }
         .inventory-list div { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid rgba(74, 55, 40, 0.05); font-size: 0.85rem; }
         .status-badge { background: #E7F5ED; color: #1B5E20; padding: 2px 10px; border-radius: 999px; font-size: 10px; font-weight: 700; }
-        .alert-badge { background: #FDE8E8; color: #9B1C1C; padding: 2px 10px; border-radius: 999px; font-size: 10px; font-weight: 700; }
-        .water-feature { background: linear-gradient(135deg, #0288D1 0%, #01579B 100%); }
+        
+        /* Contenedor progresivo para imágenes rápidas */
+        .img-skeleton {
+            background: linear-gradient(110deg, #ece9e6 8%, #f4f1ea 18%, #ece9e6 33%);
+            background-size: 200% 100%;
+            animation: skeleton 1.5s infinite;
+        }
+        @keyframes skeleton { to { background-position-x: -200%; } }
     </style>
 </head>
 <body class="pb-24">
 
     <!-- HERO SECTION -->
-    <header class="relative h-[48vh] flex items-end overflow-hidden">
-        <img src="fachada.jpg" onerror="this.src='https://a0.muscache.com/im/pictures/f468142a-f982-4f6f-ad33-352fb4cd5af6.jpg?im_w=1440'" alt="Finca Santa Sofía Fachada" class="absolute inset-0 w-full h-full object-cover">
+    <header class="relative h-[48vh] flex items-end overflow-hidden img-skeleton">
+        <img 
+            src="fachada.jpg" 
+            onerror="this.onerror=null; this.src='https://a0.muscache.com/im/pictures/f468142a-f982-4f6f-ad33-352fb4cd5af6.jpg?im_w=720';" 
+            alt="Finca Santa Sofía Fachada" 
+            loading="eager"
+            class="absolute inset-0 w-full h-full object-cover transition-opacity duration-500"
+        >
         <div class="absolute inset-0 bg-gradient-to-t from-[#F9F7F2] via-black/30 to-transparent"></div>
         
         <div class="relative z-10 p-8 w-full text-white">
@@ -58,13 +70,19 @@
                 <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-orange-800 bg-orange-50 px-4 py-1.5 rounded-full">Nuestra Historia</span>
                 <h2 class="text-3xl font-serif font-bold mt-5 mb-4 italic text-stone-900">Guasca: "Cercado de Cerros"</h2>
                 <p class="text-sm text-stone-600 leading-relaxed px-2">
-                    Caminas sobre un legado del siglo XIX. Guasca, en lengua Muisca, evoca la protección de sus montañas. Santa Sofía fue erigida para honrar esta tierra de caciques, ofreciendo una mirada privileged hacia la cuna de la <strong>Leyenda de El Dorado</strong>.
+                    Caminas sobre un legado del siglo XIX. Guasca, en lengua Muisca, evoca la protección de sus montañas. Santa Sofía fue erigida para honrar esta tierra de caciques, ofreciendo una mirada privilegiada hacia la cuna de la <strong>Leyenda de El Dorado</strong>.
                 </p>
             </div>
 
-            <!-- FOTO DE LA SALA COLONIAL -->
-            <div class="rounded-[2.5rem] overflow-hidden card-shadow mb-8 border border-stone-100">
-                <img src="sala.jpg" onerror="this.src='https://a0.muscache.com/im/pictures/ba4aa0c9-37c2-4d7d-8c1b-521c696f918f.jpg?im_w=1440'" alt="Sala Colonial Santa Sofía" class="w-full h-64 object-cover">
+            <!-- FOTO DE LA SALA COLONIAL CROMATIZADA -->
+            <div class="rounded-[2.5rem] overflow-hidden card-shadow mb-8 border border-stone-100 img-skeleton">
+                <img 
+                    src="sala.jpg" 
+                    onerror="this.onerror=null; this.src='https://a0.muscache.com/im/pictures/ba4aa0c9-37c2-4d7d-8c1b-521c696f918f.jpg?im_w=720';" 
+                    alt="Sala Colonial Santa Sofía" 
+                    loading="lazy"
+                    class="w-full h-64 object-cover"
+                >
             </div>
 
             <div class="bg-stone-800 text-stone-100 p-8 rounded-[2.5rem] card-shadow mb-10 relative overflow-hidden text-center">
@@ -348,7 +366,7 @@
         function showTab(tabId) {
             ['historia', 'guia', 'inventario', 'explora'].forEach(id => {
                 document.getElementById('sec-' + id)?.classList.add('hidden');
-                document.getElementById('tab-' + id)?.classList.add('hidden');
+                document.getElementById('tab-' + tabId)?.classList.add('hidden');
                 document.getElementById('btn-' + id)?.classList.remove('active-tab');
                 document.getElementById('btn-' + id)?.classList.add('text-stone-400');
             });
