@@ -3,428 +3,692 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Santa Sofía - Concierge Digital Maestro</title>
+    <title>Santa Sofía - Concierge Digital</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
     <style>
         :root { --primary: #C05C44; --secondary: #4A3728; --accent: #F9F7F2; }
         body { font-family: 'Montserrat', sans-serif; background-color: var(--accent); color: var(--secondary); scroll-behavior: smooth; }
         .font-serif { font-family: 'Playfair Display', serif; }
-        .active-tab { color: var(--primary) !important; border-bottom: 3px solid var(--primary); }
+        .active-tab { color: var(--primary) !important; border-top: 3px solid var(--primary); }
         .hidden { display: none; }
-        .fade-in { animation: fadeIn 0.4s ease-out; }
+        .fade-in { animation: fadeIn 0.45s ease-out; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-        .glass-nav { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(12px); }
-        .card-shadow { box-shadow: 0 10px 40px -15px rgba(74, 55, 40, 0.12); }
-        .inventory-list div { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid rgba(74, 55, 40, 0.05); font-size: 0.85rem; }
-        .status-badge { background: #E7F5ED; color: #1B5E20; padding: 2px 10px; border-radius: 999px; font-size: 10px; font-weight: 700; }
-        
-        /* Contenedor progresivo para imágenes rápidas */
-        .img-skeleton {
-            background: linear-gradient(110deg, #ece9e6 8%, #f4f1ea 18%, #ece9e6 33%);
-            background-size: 200% 100%;
-            animation: skeleton 1.5s infinite;
-        }
-        @keyframes skeleton { to { background-position-x: -200%; } }
+        .glass-nav { background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(12px); }
+        .card-shadow { box-shadow: 0 10px 35px -15px rgba(74, 55, 40, 0.14); }
+        .inventory-list div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 9px 0; border-bottom: 1px solid rgba(74, 55, 40, 0.06); font-size: 0.82rem; }
+        .inventory-list div:last-child { border-bottom: none; }
+        .inventory-dark div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 9px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.1); font-size: 0.82rem; }
+        .inventory-dark div:last-child { border-bottom: none; }
+        .status-badge { background: #E7F5ED; color: #1B5E20; padding: 3px 10px; border-radius: 999px; font-size: 9px; font-weight: 700; letter-spacing: 0.04em; }
+        .water-feature { background: linear-gradient(135deg, #0288D1 0%, #01579B 100%); }
+        .img-skeleton { background: linear-gradient(135deg, #5D4037 0%, #8D6E63 100%); }
+        #toast { transition: opacity 0.3s ease, transform 0.3s ease; }
     </style>
 </head>
-<body class="pb-24">
+<body class="pb-28">
 
-    <!-- HERO SECTION -->
-    <header class="relative h-[48vh] flex items-end overflow-hidden img-skeleton">
-        <img 
-            id="img-fachada"
-            src="fachada.jpeg" 
-            onerror="handleImageError(this, 'fachada')" 
-            alt="Finca Santa Sofía Fachada" 
+    <!-- TOAST DE CONFIRMACIÓN WI-FI -->
+    <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 bg-stone-900 text-white px-5 py-3 rounded-2xl shadow-2xl text-xs font-medium text-center opacity-0 pointer-events-none translate-y-[-10px] w-[90%] max-w-sm">
+        Clave <b>3114409609</b> copiada • Red: <b>finca santa sofía</b>
+    </div>
+
+    <!-- HERO / PORTADA -->
+    <header class="relative h-[42vh] min-h-[290px] flex items-end overflow-hidden img-skeleton">
+        <img
+            src="fachada.jpeg"
+            data-base="fachada"
+            data-fallback="https://images.unsplash.com/photo-1500382017468-9049fee74a62?auto=format&fit=crop&w=1000&q=75"
+            alt="Fachada Finca Santa Sofía"
             loading="eager"
-            class="absolute inset-0 w-full h-full object-cover transition-opacity duration-500"
+            onerror="handleImageError(this)"
+            class="absolute inset-0 w-full h-full object-cover"
         >
-        <div class="absolute inset-0 bg-gradient-to-t from-[#F9F7F2] via-black/30 to-transparent"></div>
-        
-        <div class="relative z-10 p-8 w-full text-white">
-            <h1 class="text-5xl font-serif font-bold leading-tight drop-shadow-lg">Santa Sofía</h1>
-            <p class="text-xs uppercase tracking-[0.4em] font-semibold opacity-90 mt-2">Guasca • Patrimonio & Bienestar</p>
+        <div class="absolute inset-0 bg-gradient-to-t from-[#F9F7F2] via-black/35 to-black/15"></div>
+
+        <!-- Acento Vitral -->
+        <div class="absolute top-5 right-5 z-10 flex gap-1.5 bg-black/25 backdrop-blur-sm px-2.5 py-1.5 rounded-full">
+            <span class="w-2.5 h-2.5 rounded-full" style="background-color: #0288D1;"></span>
+            <span class="w-2.5 h-2.5 rounded-full" style="background-color: #FBC02D;"></span>
+            <span class="w-2.5 h-2.5 rounded-full" style="background-color: #2E7D32;"></span>
+            <span class="w-2.5 h-2.5 rounded-full" style="background-color: #D32F2F;"></span>
+        </div>
+
+        <div class="relative z-10 px-6 pb-12 w-full text-white">
+            <h1 class="text-4xl sm:text-5xl font-serif font-bold leading-tight drop-shadow-lg">Santa Sofía</h1>
+            <p class="text-[11px] uppercase tracking-[0.35em] font-semibold opacity-95 mt-1 drop-shadow">Guasca • Concierge Digital</p>
         </div>
     </header>
 
-    <!-- ACCIONES RÁPIDAS -->
-    <div class="px-6 -mt-8 relative z-20 flex gap-3">
-        <button onclick="copyWifi()" class="flex-1 bg-white p-5 rounded-3xl card-shadow border border-stone-100 flex flex-col items-center active:scale-95 transition-all">
-            <i data-lucide="wifi" class="text-orange-700 mb-2" size="24"></i>
-            <span class="text-[10px] font-bold text-stone-400 uppercase tracking-tighter">Wi-Fi (Tocar)</span>
-            <span id="wifi-label" class="text-xs font-bold text-stone-800">3114409609</span>
-        </button>
-        <a href="https://maps.app.goo.gl/NHotj2KKh54GjPqeA" target="_blank" class="flex-1 bg-white p-5 rounded-3xl card-shadow border border-stone-100 flex flex-col items-center active:scale-95 transition-all">
-            <i data-lucide="map-pin" class="text-green-700 mb-2" size="24"></i>
-            <span class="text-[10px] font-bold text-stone-400 uppercase tracking-tighter">Ubicación</span>
-            <span class="text-xs font-bold text-stone-800">Cómo llegar</span>
-        </a>
+    <!-- 3 ACCIONES RÁPIDAS -->
+    <div class="px-5 -mt-8 relative z-20">
+        <div class="grid grid-cols-3 gap-2.5">
+            <button onclick="copyWifi()" class="bg-white p-3.5 rounded-2xl card-shadow border border-stone-100 flex flex-col items-center justify-center text-center active:scale-95 transition-all">
+                <i data-lucide="wifi" class="text-orange-700 mb-1.5" size="21"></i>
+                <span class="text-[9px] font-bold text-stone-400 uppercase tracking-wider">Wi-Fi (Tocar)</span>
+                <span class="text-[10px] font-semibold text-stone-800 leading-tight mt-0.5">finca santa sofía</span>
+                <span id="wifi-label" class="text-[10px] font-bold text-orange-700 mt-0.5">3114409609</span>
+            </button>
+
+            <a href="https://maps.app.goo.gl/NHotj2KKh54GjPqeA" target="_blank" rel="noopener" class="bg-white p-3.5 rounded-2xl card-shadow border border-stone-100 flex flex-col items-center justify-center text-center active:scale-95 transition-all">
+                <i data-lucide="map-pin" class="text-emerald-700 mb-1.5" size="21"></i>
+                <span class="text-[9px] font-bold text-stone-400 uppercase tracking-wider">Ubicación</span>
+                <span class="text-[11px] font-bold text-stone-800 mt-1">Cómo llegar</span>
+            </a>
+
+            <a href="https://wa.me/573114409609" target="_blank" rel="noopener" class="bg-white p-3.5 rounded-2xl card-shadow border border-stone-100 flex flex-col items-center justify-center text-center active:scale-95 transition-all">
+                <i data-lucide="message-circle" class="text-green-600 mb-1.5" size="21"></i>
+                <span class="text-[9px] font-bold text-stone-400 uppercase tracking-wider">Anfitrión</span>
+                <span class="text-[11px] font-bold text-stone-800 mt-1">WhatsApp</span>
+            </a>
+        </div>
     </div>
 
-    <main class="mt-10 px-6">
+    <main class="mt-8 px-5 max-w-2xl mx-auto">
 
-        <!-- TAB: LEGADO (ÚNICO LUGAR DE LA HISTORIA) -->
-        <div id="tab-historia" class="fade-in">
-            <div class="text-center mb-8">
-                <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-orange-800 bg-orange-50 px-4 py-1.5 rounded-full">Nuestra Historia</span>
-                <h2 class="text-3xl font-serif font-bold mt-5 mb-4 italic text-stone-900">Guasca: "Cercado de Cerros"</h2>
-                <p class="text-sm text-stone-600 leading-relaxed px-2">
-                    Caminas sobre un legado del siglo XIX. Guasca, en lengua Muisca, evoca la protección de sus montañas. Santa Sofía fue erigida para honrar esta tierra de caciques, ofreciendo una mirada privilegiada hacia la cuna de la <strong>Leyenda de El Dorado</strong>.
-                </p>
-            </div>
-
-            <!-- FOTO DE LA SALA COLONIAL EXCLUSIVA DE ESTA PESTAÑA -->
-            <div class="rounded-[2.5rem] overflow-hidden card-shadow mb-8 border border-stone-100 img-skeleton">
-                <img 
-                    id="img-sala"
-                    src="sala.jpeg" 
-                    onerror="handleImageError(this, 'sala')" 
-                    alt="Sala Colonial Santa Sofía" 
-                    loading="lazy"
-                    class="w-full h-64 object-cover"
-                >
-            </div>
-
-            <div class="bg-stone-800 text-stone-100 p-8 rounded-[2.5rem] card-shadow mb-10 relative overflow-hidden text-center">
-                <div class="relative z-10">
-                    <h3 class="font-serif text-2xl mb-4 italic text-orange-200">Refugio Ancestral</h3>
-                    <p class="text-xs leading-relaxed opacity-90">
-                        Cada viga y piedra de nuestra casa conserva el eco de la Colombia colonial. Disfruta de un entorno diseñado para la desconexión profunda y la reconexión con la energía de la reserva biológica del Encenillo.
-                    </p>
-                </div>
-                <i data-lucide="mountain" class="absolute -bottom-6 -right-6 text-white/5" size="160"></i>
-            </div>
-        </div>
-
-        <!-- TAB: GUÍA (DIRECTO, PRÁCTICO Y SIN REPETICIÓN HISTÓRICA) -->
-        <div id="tab-guia" class="hidden fade-in space-y-8">
-            <h2 class="text-3xl font-serif font-bold text-stone-900 mb-6">Instrucciones de Uso</h2>
-
-            <!-- CALENTADORES SOLAR Y ELÉCTRICO -->
-            <div class="bg-white rounded-[2.5rem] overflow-hidden card-shadow border border-stone-100">
-                <div class="p-7">
-                    <div class="flex items-center gap-4 mb-5">
-                        <div class="bg-blue-50 p-3 rounded-2xl text-blue-700"><i data-lucide="sun"></i></div>
-                        <h3 class="font-bold text-xl">Agua & Confort Hídrico</h3>
-                    </div>
-                    
-                    <div class="bg-blue-600 text-white p-6 rounded-2xl mb-6 shadow-lg shadow-blue-100 relative">
-                        <div class="flex items-center gap-2 mb-2">
-                            <i data-lucide="zap" size="18"></i>
-                            <span class="text-xs font-bold uppercase tracking-widest">Sistema Solar Térmico</span>
-                        </div>
-                        <p class="text-[13px] font-semibold leading-relaxed mb-2">Capacidad: 350 Litros de agua hirviendo constante.</p>
-                        <p class="text-[11px] opacity-90 leading-relaxed">
-                            Funciona de forma óptima durante el día y la noche. Mientras el sistema mantenga un flujo de llenado constante, retiene muy buena temperatura para toda la estancia sin agotarse.
-                        </p>
-                    </div>
-
-                    <!-- PLAN DE CONTINGENCIA DE CORTE DE AGUA -->
-                    <div class="bg-amber-50 p-6 rounded-2xl border border-amber-200 mb-6">
-                        <div class="flex items-center gap-2 mb-3 text-amber-900">
-                            <i data-lucide="droplets" size="18"></i>
-                            <h4 class="text-xs font-bold uppercase tracking-wider">¿Corte de Acueducto Veredal? (Plan de Emergencia)</h4>
-                        </div>
-                        <p class="text-xs text-amber-900 leading-relaxed mb-3">
-                            En caso de interrupción en el suministro del acueducto veredal:
-                        </p>
-                        <ul class="text-[11px] text-amber-900 space-y-2">
-                            <li class="flex items-start gap-2">
-                                <span class="bg-amber-200 text-amber-900 rounded-full w-4 h-4 flex items-center justify-center font-bold text-[10px] shrink-0 mt-0.5">1</span>
-                                <span>Contamos con un <b>tanque de reserva de 1.000 Litros</b> ubicado en el altillo (frente al baño del costado sur). Rinde para una persona a razón de ~100L por día.</span>
-                            </li>
-                            <li class="flex items-start gap-2">
-                                <span class="bg-amber-200 text-amber-900 rounded-full w-4 h-4 flex items-center justify-center font-bold text-[10px] shrink-0 mt-0.5">2</span>
-                                <span>Si este tanque del altillo llegase a estar vacío, se debe recoger agua del <b>tanque exterior</b> de la propiedad.</span>
-                            </li>
-                        </ul>
-                    </div>
-
-                    <div class="pt-2">
-                        <h4 class="text-[10px] font-bold text-stone-400 uppercase text-center mb-6 tracking-[0.2em]">Respaldo Eléctrico Bosch (Uso Opcional)</h4>
-                        <p class="text-[11px] text-stone-500 text-center mb-6 px-4 italic">Solo necesario si se llegan a agotar los 350L solares y se requiere agua tibia en alguna ducha específica.</p>
-                        
-                        <div class="flex justify-around items-center mb-8">
-                            <div class="flex flex-col items-center">
-                                <div class="w-14 h-14 rounded-full bg-green-600 border-4 border-white shadow-xl flex items-center justify-center text-white">
-                                    <i data-lucide="check"></i>
-                                </div>
-                                <span class="text-[11px] font-bold mt-2">VERDE</span>
-                                <span class="text-[9px] text-stone-400 uppercase">Habilitar</span>
-                            </div>
-                            <i data-lucide="repeat" class="text-stone-300"></i>
-                            <div class="flex flex-col items-center">
-                                <div class="w-14 h-14 rounded-full bg-red-600 border-4 border-white shadow-xl flex items-center justify-center text-white">
-                                    <i data-lucide="x"></i>
-                                </div>
-                                <span class="text-[11px] font-bold mt-2">ROJO</span>
-                                <span class="text-[9px] text-stone-400 uppercase">Cerrar</span>
-                            </div>
-                        </div>
-                        <div class="bg-stone-50 p-6 rounded-2xl border border-stone-100">
-                            <ol class="text-[11px] text-stone-600 space-y-3 font-medium">
-                                <li class="flex gap-3"><b>1.</b> Encienda el calentador Bosch.</li>
-                                <li class="flex gap-3"><b>2.</b> Abra la <b>LLAVE VERDE</b> (Izquierda).</li>
-                                <li class="flex gap-3"><b>3.</b> Cierre la <b>LLAVE ROJA</b> (Derecha).</li>
-                            </ol>
-                        </div>
-                    </div>
-                </div>
+        <!-- ========================================================= -->
+        <!-- TAB 1 (INICIAL): GUÍA DE ESTANCIA Y REGLAS                -->
+        <!-- ========================================================= -->
+        <section id="tab-guia" class="fade-in space-y-6">
+            <div>
+                <h2 class="text-3xl font-serif font-bold text-stone-900">Guía de la Casa</h2>
+                <p class="text-xs text-stone-500 mt-1">Todo lo que necesitas para disfrutar tu estancia sin contratiempos.</p>
             </div>
 
             <!-- CHIMENEA -->
-            <div class="bg-white p-7 rounded-[2.5rem] card-shadow border border-stone-100">
-                <div class="flex items-center gap-4 mb-5">
-                    <div class="bg-red-50 p-3 rounded-2xl text-red-700"><i data-lucide="flame"></i></div>
-                    <h3 class="font-bold text-xl">Calidez de Hogar</h3>
+            <div class="bg-white p-6 rounded-3xl card-shadow border border-stone-100">
+                <div class="flex items-center gap-3.5 mb-4">
+                    <div class="bg-red-50 p-3 rounded-2xl text-red-700"><i data-lucide="flame" size="22"></i></div>
+                    <h3 class="font-bold text-lg text-stone-900">Chimenea y Leña</h3>
                 </div>
-                <div class="text-sm text-stone-600 space-y-3 mb-6">
-                    <p class="flex items-center gap-2 italic"><i data-lucide="check-circle" size="16" class="text-green-600"></i> Mantenga la puerta de vidrio cerrada al encender.</p>
-                    <p class="flex items-center gap-2 italic"><i data-lucide="check-circle" size="16" class="text-green-600"></i> Apáguela totalmente antes de dormir o salir.</p>
+                <div class="text-xs text-stone-600 space-y-2.5 mb-5 leading-relaxed">
+                    <p class="flex items-start gap-2.5"><i data-lucide="check" size="15" class="text-emerald-600 shrink-0 mt-0.5"></i> Mantenga la <b>puerta de la chimenea cerrada</b> una vez encienda el fuego para evitar riesgos.</p>
+                    <p class="flex items-start gap-2.5"><i data-lucide="check" size="15" class="text-emerald-600 shrink-0 mt-0.5"></i> Asegúrese de <b>apagar el fuego totalmente</b> antes de dormir o salir de la casa.</p>
                 </div>
-                <div class="bg-orange-50 p-5 rounded-2xl border border-orange-100">
-                    <div class="flex justify-between items-center mb-1">
-                        <h4 class="text-[10px] font-bold text-orange-900 uppercase">Leña & Chimenea</h4>
-                        <span class="status-badge">1ER ARRUME INCLUIDO</span>
+                <div class="bg-orange-50 p-4 rounded-2xl border border-orange-100">
+                    <div class="flex flex-wrap justify-between items-center gap-2 mb-1.5">
+                        <span class="text-[10px] font-bold text-orange-900 uppercase tracking-wider">Política de Leña</span>
+                        <span class="status-badge">1ER ARRUME + CHISPA INCLUIDOS</span>
                     </div>
-                    <p class="text-[11px] text-orange-800">
-                        Ofrecemos un arrume de leña de cortesía. El costo de cada arrume adicional es de <b>$15.000</b>.
+                    <p class="text-xs text-orange-900 leading-relaxed">
+                        Dejamos <b>1 arrume de leña de cortesía y chispa</b> para encender el fuego. Si necesitas más, puedes tomarlos de la zona del quiosco por <b>$15.000</b> cada arrume adicional.
                     </p>
                 </div>
             </div>
 
-            <!-- JACUZZI -->
-            <div class="bg-white p-7 rounded-[2.5rem] card-shadow border border-stone-100">
-                <div class="flex items-center gap-4 mb-4">
-                    <div class="bg-blue-50 p-3 rounded-2xl text-blue-700"><i data-lucide="waves"></i></div>
-                    <h3 class="font-bold text-xl">Jacuzzi</h3>
+            <!-- JACUZZI Y TINA -->
+            <div class="bg-white p-6 rounded-3xl card-shadow border border-stone-100">
+                <div class="flex items-center gap-3.5 mb-4">
+                    <div class="bg-sky-50 p-3 rounded-2xl text-sky-700"><i data-lucide="waves" size="22"></i></div>
+                    <h3 class="font-bold text-lg text-stone-900">Jacuzzi y Tina</h3>
                 </div>
-                <p class="text-xs text-stone-600 leading-relaxed">
-                    Llene hasta la mitad (cubriendo los chorros) antes de encender el motor para preservar el sistema de bombeo.
-                </p>
-            </div>
-        </div>
-
-        <!-- TAB: DOTACIÓN -->
-        <div id="tab-inventario" class="hidden fade-in space-y-6">
-            <h2 class="text-3xl font-serif font-bold text-stone-900 mb-6">Inventario</h2>
-            
-            <div class="bg-white p-7 rounded-[2.5rem] card-shadow border border-stone-100">
-                <h4 class="text-[10px] font-bold text-stone-400 uppercase tracking-widest mb-4">Habitaciones</h4>
-                <div class="inventory-list">
-                    <div><span>Cama King</span> <span>1</span></div>
-                    <div><span>Camas Dobles / Semidoble</span> <span>2 / 1</span></div>
-                    <div><span>Camas Sencillas</span> <span>2</span></div>
-                    <div><span>Almohadas / Cobijas extra</span> <span>10+ / 4+</span></div>
-                    <div><span>TV Samsung / TV Color</span> <span>1 / 1</span></div>
-                    <div><span>Blackouts en todos los cuartos</span> <span>9</span></div>
-                    <div><span>Calentador de espacio</span> <span>1</span></div>
+                <div class="text-xs text-stone-600 space-y-3 leading-relaxed">
+                    <p>Siéntete libre de disfrutar el jacuzzi y la tina. Para aprovechar mejor los <b>350 litros</b> de agua caliente solar:</p>
+                    <ul class="space-y-2">
+                        <li class="flex items-start gap-2.5"><i data-lucide="check" size="15" class="text-sky-600 shrink-0 mt-0.5"></i> Llena el jacuzzi <b>hasta la mitad</b> (justo por encima de los chorros).</li>
+                        <li class="flex items-start gap-2.5"><i data-lucide="check" size="15" class="text-sky-600 shrink-0 mt-0.5"></i> Enciende el motor con el <b>botón que sobresale</b> para activar los chorros y conservar el calor del agua.</li>
+                    </ul>
+                    <div class="bg-sky-50 p-3.5 rounded-2xl border border-sky-100 text-[11px] text-sky-900 flex items-start gap-2.5">
+                        <i data-lucide="info" size="16" class="text-sky-700 shrink-0 mt-0.5"></i>
+                        <span>Al llenar el jacuzzi o la tina es posible notar un ligero color en el agua del acueducto veredal. No te preocupes, es agua completamente limpia.</span>
+                    </div>
                 </div>
             </div>
 
-            <div class="bg-white p-7 rounded-[2.5rem] card-shadow border border-stone-100">
-                <h4 class="text-[10px] font-bold text-stone-400 uppercase tracking-widest mb-4">Cocina & Menaje</h4>
-                <div class="inventory-list">
-                    <div><span>Nevera / Congelador</span> <span>1 / 1</span></div>
-                    <div><span>Estufa 4 fogones a gas</span> <span>1</span></div>
-                    <div><span>Vajilla y Cubiertos (Completos)</span> <span>10 puestos</span></div>
-                    <div><span>Cuchillos de carne</span> <span>10</span></div>
-                    <div><span>Licuadora / Horno eléctrico</span> <span>1 / 1</span></div>
-                    <div><span>Canecas de reciclaje</span> <span>3</span></div>
-                    <div><span>Fósforos / Jabón de loza</span> <span>Incluido</span></div>
+            <!-- SONIDO Y TV -->
+            <div class="bg-white p-6 rounded-3xl card-shadow border border-stone-100">
+                <div class="flex items-center gap-3.5 mb-4">
+                    <div class="bg-stone-100 p-3 rounded-2xl text-stone-700"><i data-lucide="tv" size="22"></i></div>
+                    <h3 class="font-bold text-lg text-stone-900">Sonido y Televisión</h3>
                 </div>
-            </div>
-
-            <div class="bg-stone-800 text-stone-100 p-7 rounded-[2.5rem]">
-                <h4 class="text-[10px] font-bold text-orange-400 uppercase tracking-widest mb-4">Bienestar & Zonas Sociales</h4>
-                <div class="inventory-list">
-                    <div class="border-white/10 text-white font-bold"><span>Toallas de cuerpo</span> <span>18 o más</span></div>
-                    <div class="border-white/10"><span>Jacuzzi / Tina</span> <span>1 / 1</span></div>
-                    <div class="border-white/10"><span>Jabón líquido en baños</span> <span>1 x baño</span></div>
-                    <div class="border-white/10"><span>Hamacas / Sofás</span> <span>2 / 6</span></div>
-                    <div class="border-white/10 text-white"><span>Gel inflamable (Chimenea)</span> <span>1</span></div>
-                </div>
-            </div>
-        </div>
-
-        <!-- TAB: ENTORNO -->
-        <div id="tab-explora" class="hidden fade-in space-y-6">
-            <h2 class="text-3xl font-serif font-bold text-stone-900 mb-6">Guasca & Guatavita</h2>
-            
-            <div class="space-y-4">
-                <a href="https://maps.app.goo.gl/D3d6QMvEngHw9FZE9" target="_blank" class="bg-white p-5 rounded-[2rem] card-shadow flex gap-5 items-center">
-                    <div class="bg-orange-50 p-4 rounded-2xl text-orange-700 shrink-0"><i data-lucide="chef-hat"></i></div>
-                    <div>
-                        <h4 class="font-bold text-sm">A MANO</h4>
-                        <p class="text-[11px] text-stone-500">1,8 Kms • 4 min. Cocina de autor local.</p>
+                <div class="space-y-4 text-xs text-stone-600 leading-relaxed">
+                    <div class="bg-stone-50 p-4 rounded-2xl border border-stone-100 flex items-start gap-3">
+                        <i data-lucide="music" size="18" class="text-orange-700 shrink-0 mt-0.5"></i>
+                        <div>
+                            <p class="font-bold text-stone-800 mb-0.5">Equipo de Sonido (Sala de Chimenea)</p>
+                            <p>Cuenta con adaptador Bluetooth llamado <b>Belkin K62</b>. Conéctate desde tu celular y selecciona el modo <b>AUX</b> en el equipo.</p>
+                        </div>
                     </div>
-                </a>
-                <a href="https://maps.app.goo.gl/hAsKao4jFQhfXDQB9" target="_blank" class="bg-green-50 p-5 rounded-[2rem] card-shadow flex gap-5 items-center">
-                    <div class="bg-green-100 p-4 rounded-2xl text-green-700 shrink-0"><i data-lucide="coffee"></i></div>
-                    <div>
-                        <h4 class="font-bold text-sm">CAFÉ LA HUERTA</h4>
-                        <p class="text-[11px] text-stone-500">8,6 Kms • 15 min. Gastronomía campestre.</p>
-                    </div>
-                </a>
-                <a href="https://maps.app.goo.gl/3eQpnR1gvCykydtk8" target="_blank" class="bg-white p-5 rounded-[2rem] card-shadow flex gap-5 items-center">
-                    <div class="bg-stone-50 p-4 rounded-2xl text-stone-700 shrink-0"><i data-lucide="utensils"></i></div>
-                    <div>
-                        <h4 class="font-bold text-sm">EVARISTO</h4>
-                        <p class="text-[11px] text-stone-500">8 Kms • 12 min. Comida típica tradicional.</p>
-                    </div>
-                </a>
-            </div>
-
-            <div class="grid grid-cols-1 gap-4 mt-8">
-                <a href="https://maps.app.goo.gl/LGbeLH488A8Bu9JA8" target="_blank" class="bg-stone-800 text-white p-8 rounded-[2.5rem] flex justify-between items-center">
-                    <div>
-                        <h4 class="font-serif italic text-xl">Laguna de Guatavita</h4>
-                        <p class="text-[10px] opacity-60">55 min • 26.5 km</p>
-                    </div>
-                    <i data-lucide="external-link" size="18" class="opacity-50"></i>
-                </a>
-                <a href="https://maps.app.goo.gl/5tAuUFcsNZPXppUw7" target="_blank" class="bg-emerald-900 text-white p-8 rounded-[2.5rem] flex justify-between items-center">
-                    <div>
-                        <h4 class="font-serif italic text-xl text-emerald-200">Lagunas de Siecha</h4>
-                        <p class="text-[10px] opacity-70 italic">Senderismo sagrado • 45 min</p>
-                    </div>
-                    <i data-lucide="external-link" size="18" class="opacity-50"></i>
-                </a>
-            </div>
-        </div>
-
-    </main>
-
-    <!-- COMPROMISO Y REGLAS DE CONVIVENCIA -->
-    <section class="px-6 my-16">
-        <div class="bg-red-50 p-10 rounded-[3rem] border border-red-100 relative overflow-hidden">
-            <h3 class="font-serif text-3xl text-red-900 mb-8 italic text-center">Compromiso de Convivencia</h3>
-            
-            <div class="space-y-8">
-                <div class="flex gap-5">
-                    <div class="bg-red-100 w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 shadow-sm"><i data-lucide="dog" class="text-red-900" size="22"></i></div>
-                    <div>
-                        <h4 class="text-[10px] font-bold text-red-900 uppercase tracking-widest mb-1">Cuidado e Higiene de Mascotas</h4>
-                        <p class="text-xs text-red-800 leading-relaxed mb-3 font-medium">
-                            Por estrictas razones de higiene, está <b>terminantemente prohibido bañar mascotas en el jacuzzi, las duchas o la tina</b> de la casa. El incumplimiento acarrea una multa de <b>$150.000</b>.
-                        </p>
-                        <p class="text-xs text-red-800 leading-relaxed mb-3">
-                            Mascotas en camas o sofás deben usar obligatoriamente las cobijas de protección provistas.
-                        </p>
-                        <!-- REGLA ESPECÍFICA DE LIMPIEZA DE ACCIDENTES DE MASCOTAS -->
-                        <div class="bg-red-100/60 p-4 rounded-xl border border-red-200 text-xs text-red-900 space-y-1">
-                            <p class="font-bold uppercase text-[10px] text-red-950 flex items-center gap-1">
-                                <i data-lucide="alert-triangle" size="14"></i> Protocolo ante accidentes de mascotas:
-                            </p>
-                            <p class="leading-relaxed">
-                                Si una mascota se orina o defeca dentro de la casa, <b>primero debe lavar y refregar la zona con agua y jabón o detergente</b>, y luego usar el trapero para secar. <u>Está prohibido pasar el trapero directamente para secar sin haber lavado primero con jabón</u>.
-                            </p>
+                    <div class="bg-stone-50 p-4 rounded-2xl border border-stone-100 flex items-start gap-3">
+                        <i data-lucide="tv" size="18" class="text-stone-700 shrink-0 mt-0.5"></i>
+                        <div>
+                            <p class="font-bold text-stone-800 mb-0.5">Televisor LED con ROKU</p>
+                            <p>No incluimos suscripciones a plataformas, pero puedes iniciar sesión libremente con tus propias cuentas de streaming en el ROKU. Por favor no cambies la configuración del dispositivo y recuerda cerrar tu sesión al salir.</p>
                         </div>
                     </div>
                 </div>
-                
-                <div class="flex gap-5">
-                    <div class="bg-red-100 w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 shadow-sm"><i data-lucide="shield-alert" class="text-red-900" size="22"></i></div>
+            </div>
+
+            <!-- GESTIÓN DEL AGUA Y CALENTADORES -->
+            <div class="bg-white p-6 rounded-3xl card-shadow border border-stone-100">
+                <div class="flex items-center gap-3.5 mb-4">
+                    <div class="bg-blue-50 p-3 rounded-2xl text-blue-700"><i data-lucide="droplets" size="22"></i></div>
                     <div>
-                        <h4 class="text-[10px] font-bold text-red-900 uppercase tracking-widest mb-1">Seguridad del Predio</h4>
-                        <p class="text-xs text-red-800 leading-relaxed">
-                            Lleve siempre sus llaves al salir; la puerta principal puede cerrarse sola por el viento. Mantenga los portones externos cerrados para evitar que el ganado local escape o ingrese a la finca.
-                        </p>
+                        <h3 class="font-bold text-lg text-stone-900 leading-tight">Agua y Calentadores</h3>
+                        <p class="text-[11px] text-stone-500">Acueducto veredal • Sistema solar de 350 L</p>
+                    </div>
+                </div>
+
+                <!-- Aviso Agua No Potable -->
+                <div class="bg-amber-50 border border-amber-200 text-amber-950 p-3.5 rounded-2xl mb-5 flex items-start gap-2.5 text-xs">
+                    <i data-lucide="alert-triangle" size="18" class="text-amber-600 shrink-0 mt-0.5"></i>
+                    <span><b>Importante:</b> El agua de la llave proviene del acueducto veredal y <b>no es apta para el consumo humano</b>. Usa agua potable o embotellada para beber y cocinar.</span>
+                </div>
+
+                <!-- Calentador Solar Principal -->
+                <div class="water-feature text-white p-5 rounded-2xl mb-6 shadow-md relative overflow-hidden">
+                    <div class="flex items-center gap-2 mb-2">
+                        <i data-lucide="sun" size="18"></i>
+                        <span class="text-[10px] font-bold uppercase tracking-widest">Sistema Principal • Solar</span>
+                    </div>
+                    <p class="text-sm font-bold leading-snug mb-1.5">350 Litros de agua muy caliente (2 tanques solares).</p>
+                    <p class="text-xs opacity-90 leading-relaxed">
+                        Funciona perfectamente también en la noche: siempre que no se desocupe por completo y se deje llenar nuevamente, mantiene excelente temperatura para las duchas.
+                    </p>
+                </div>
+
+                <!-- Respaldo Eléctrico Bosch -->
+                <div class="border-t border-stone-100 pt-5 mb-6">
+                    <h4 class="text-[10px] font-bold text-stone-500 uppercase tracking-[0.18em] text-center mb-2">Respaldo Eléctrico Bosch (Solo si se agotan los 350 L)</h4>
+                    <p class="text-[11px] text-stone-500 text-center mb-4">Si se termina el agua caliente solar y necesitas agua tibia en una ducha, ve al <b>baño azul (costado norte)</b>:</p>
+
+                    <!-- Foto real de las llaves -->
+                    <div id="llaves-photo-wrap" class="mb-4 rounded-2xl overflow-hidden border border-stone-200 bg-stone-100 max-w-xs mx-auto">
+                        <img
+                            src="llaves.jpeg"
+                            data-base="llaves"
+                            data-hide-on-fail="true"
+                            alt="Llaves de paso calentador eléctrico y solar"
+                            loading="lazy"
+                            onerror="handleImageError(this)"
+                            class="w-full h-auto object-cover"
+                        >
+                    </div>
+
+                    <!-- Esquema visual de apoyo -->
+                    <div class="flex justify-around items-center bg-stone-50 p-4 rounded-2xl border border-stone-100 mb-4">
+                        <div class="flex flex-col items-center">
+                            <div class="w-12 h-12 rounded-full bg-green-600 border-4 border-white shadow-md flex items-center justify-center text-white">
+                                <i data-lucide="check" size="20"></i>
+                            </div>
+                            <span class="text-[11px] font-bold text-stone-800 mt-1.5">VERDE (Izq.)</span>
+                            <span class="text-[10px] font-semibold text-green-700 uppercase">Abrir</span>
+                        </div>
+                        <div class="h-10 w-px bg-stone-200"></div>
+                        <div class="flex flex-col items-center">
+                            <div class="w-12 h-12 rounded-full bg-red-600 border-4 border-white shadow-md flex items-center justify-center text-white">
+                                <i data-lucide="x" size="20"></i>
+                            </div>
+                            <span class="text-[11px] font-bold text-stone-800 mt-1.5">ROJO (Der.)</span>
+                            <span class="text-[10px] font-semibold text-red-700 uppercase">Cerrar</span>
+                        </div>
+                    </div>
+
+                    <ol class="text-xs text-stone-700 space-y-2 bg-stone-50 p-4 rounded-2xl border border-stone-100">
+                        <li><b>1.</b> Habilita manualmente el calentador eléctrico de paso Bosch.</li>
+                        <li><b>2.</b> Abre el <b>registro VERDE</b> (calentador eléctrico, a la izquierda).</li>
+                        <li><b>3.</b> Cierra el <b>registro ROJO</b> (calentador solar, a la derecha del verde).</li>
+                    </ol>
+                </div>
+
+                <!-- Contingencia por corte del acueducto veredal -->
+                <div class="bg-blue-50/80 p-5 rounded-2xl border border-blue-100">
+                    <h4 class="text-xs font-bold text-blue-950 uppercase tracking-wider mb-2 flex items-center gap-2">
+                        <i data-lucide="info" size="15" class="text-blue-700"></i> ¿Qué hacer si cortan el acueducto veredal?
+                    </h4>
+                    <ul class="text-xs text-blue-950/90 space-y-2 leading-relaxed">
+                        <li>• <b>Tanque de reserva interno (1.000 litros):</b> Está ubicado en el <b>altillo frente al baño del costado sur</b> de la casa (como referencia, una persona usa ~100 litros al día).</li>
+                        <li>• <b>Tanque exterior:</b> Si el tanque del altillo llegase a estar vacío, se debe recoger agua del <b>tanque externo</b> en el costado sur de la casa.</li>
+                        <li>• Si necesitas activar la reserva o tienes dudas, <b>escríbenos por WhatsApp</b> para guiarte paso a paso.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- COMPROMISO DE CONVIVENCIA (SOLO EN GUÍA) -->
+            <div class="bg-red-50 p-6 sm:p-8 rounded-3xl border border-red-100">
+                <h3 class="font-serif text-2xl text-red-950 mb-5 italic flex items-center gap-2.5">
+                    <i data-lucide="shield-alert" class="text-red-700" size="24"></i> Compromiso de Convivencia
+                </h3>
+
+                <div class="space-y-5">
+                    <!-- Mascotas -->
+                    <div class="flex gap-3.5">
+                        <div class="bg-red-100 w-10 h-10 rounded-xl flex items-center justify-center shrink-0">
+                            <i data-lucide="dog" class="text-red-900" size="20"></i>
+                        </div>
+                        <div class="text-xs text-red-950/90 space-y-2 leading-relaxed">
+                            <h4 class="text-[11px] font-bold text-red-900 uppercase tracking-wider">Cuidado con Mascotas</h4>
+                            <p><b>Prohibido bañar animales:</b> Por estrictas normas de higiene, está terminantemente prohibido bañar mascotas en el <b>jacuzzi, las duchas o la tina</b>. El incumplimiento acarrea una multa de <b>$150.000</b>.</p>
+                            <p><b>Muebles y camas:</b> Queremos que tus mascotas se sientan en casa; si van a subir a sofás o camas, <b>cúbrelos primero obligatoriamente con una cobija protectora</b>.</p>
+                            <p><b>Accidentes en el piso:</b> Si una mascota se orina o defeca en cualquier lugar de la casa, <b>primero se debe lavar y limpiar con agua y jabón</b>, y solo después usar el trapero. Por favor, no uses el trapero directamente para secar.</p>
+                        </div>
+                    </div>
+
+                    <!-- Llaves y Portones -->
+                    <div class="flex gap-3.5 border-t border-red-200/70 pt-5">
+                        <div class="bg-red-100 w-10 h-10 rounded-xl flex items-center justify-center shrink-0">
+                            <i data-lucide="key" class="text-red-900" size="20"></i>
+                        </div>
+                        <div class="text-xs text-red-950/90 space-y-2 leading-relaxed">
+                            <h4 class="text-[11px] font-bold text-red-900 uppercase tracking-wider">Llaves, Portones y Ganado</h4>
+                            <p><b>Llaves siempre a la mano:</b> Ten cuidado al salir; la puerta principal puede cerrarse sola.</p>
+                            <p><b>Portones cerrados:</b> Los potreros son productivos (habitan vacas, caballos y un perro). La casa está cercada para que los animales no ingresen y la finca tiene cercos para que no salgan. Mantén siempre cerrados todos los portones y puertas.</p>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <footer class="text-center py-12 opacity-20 text-[9px] uppercase tracking-[0.6em] font-bold">
-        Santa Sofía • Guasca
+        <!-- ========================================================= -->
+        <!-- TAB 2: DOTACIÓN / INVENTARIO COMPLETO                     -->
+        <!-- ========================================================= -->
+        <section id="tab-inventario" class="hidden fade-in space-y-6">
+            <div>
+                <h2 class="text-3xl font-serif font-bold text-stone-900">¿Qué encontrarás en la casa?</h2>
+                <p class="text-xs text-stone-500 mt-1">Inventario detallado para que sepas exactamente qué empacar.</p>
+            </div>
+
+            <!-- Habitaciones -->
+            <div class="bg-white p-6 rounded-3xl card-shadow border border-stone-100">
+                <h3 class="text-[10px] font-bold text-stone-400 uppercase tracking-[0.2em] mb-3 flex items-center gap-2">
+                    <i data-lucide="bed" size="15" class="text-orange-700"></i> Habitaciones
+                </h3>
+                <div class="inventory-list">
+                    <div><span>Cama King</span><span class="font-bold">1</span></div>
+                    <div><span>Camas Dobles</span><span class="font-bold">2</span></div>
+                    <div><span>Cama Semidoble</span><span class="font-bold">1</span></div>
+                    <div><span>Camas Sencillas</span><span class="font-bold">2</span></div>
+                    <div><span>Blackouts en todos los cuartos</span><span class="font-bold">9</span></div>
+                    <div><span>Almohadas</span><span class="font-bold">10 o más</span></div>
+                    <div><span>Cobijas extra</span><span class="font-bold">4 o más</span></div>
+                    <div><span>Calentador de espacio</span><span class="font-bold">1</span></div>
+                    <div><span>TV pantalla plana Samsung (con Roku)</span><span class="font-bold">1</span></div>
+                    <div><span>TV a color</span><span class="font-bold">1</span></div>
+                </div>
+            </div>
+
+            <!-- Cocina -->
+            <div class="bg-white p-6 rounded-3xl card-shadow border border-stone-100">
+                <h3 class="text-[10px] font-bold text-stone-400 uppercase tracking-[0.2em] mb-3 flex items-center gap-2">
+                    <i data-lucide="utensils" size="15" class="text-orange-700"></i> Cocina y Menaje
+                </h3>
+                <div class="inventory-list">
+                    <div><span>Estufa de 4 fogones a gas</span><span class="font-bold">1</span></div>
+                    <div><span>Horno eléctrico pequeño</span><span class="font-bold">1</span></div>
+                    <div><span>Nevera / Congelador</span><span class="font-bold">1 / 1</span></div>
+                    <div><span>Cubiertos completos (sopa, té, tenedor, cuchillo)</span><span class="font-bold">10 puestos</span></div>
+                    <div><span>Cuchillos de carne</span><span class="font-bold">10</span></div>
+                    <div><span>Vasos</span><span class="font-bold">10 o más</span></div>
+                    <div><span>Ollas y sartenes</span><span class="font-bold">4</span></div>
+                    <div><span>Licuadora</span><span class="font-bold">1</span></div>
+                    <div><span>Canecas para reciclaje</span><span class="font-bold">3</span></div>
+                    <div><span>Destapador de latas manual / Sacacorchos / Destapador</span><span class="font-bold">Incluidos</span></div>
+                    <div><span>Cuchillos de cocina, colador, bandeja y utensilios</span><span class="font-bold">Incluidos</span></div>
+                    <div><span>Lavavajillas, esponja y fósforos</span><span class="font-bold">Incluidos</span></div>
+                </div>
+            </div>
+
+            <!-- Baños y Zonas Sociales -->
+            <div class="bg-stone-800 text-stone-100 p-6 rounded-3xl card-shadow">
+                <h3 class="text-[10px] font-bold text-orange-300 uppercase tracking-[0.2em] mb-3 flex items-center gap-2">
+                    <i data-lucide="sparkles" size="15"></i> Baños y Zonas Sociales
+                </h3>
+                <div class="inventory-dark">
+                    <div class="text-white font-semibold"><span>Toallas de cuerpo</span><span>18 o más</span></div>
+                    <div><span>Jacuzzi / Tina</span><span class="font-bold">1 / 1</span></div>
+                    <div><span>Duchas</span><span class="font-bold">3</span></div>
+                    <div><span>Jabón de manos líquido</span><span class="font-bold">1 x baño</span></div>
+                    <div><span>Calentadores solares (350 L total)</span><span class="font-bold">2</span></div>
+                    <div><span>Calentador eléctrico de emergencia Bosch</span><span class="font-bold">1</span></div>
+                    <div><span>Sofás y sillones</span><span class="font-bold">6</span></div>
+                    <div><span>Hamacas</span><span class="font-bold">2</span></div>
+                    <div><span>Mesas de comedor / juegos (4 puestos)</span><span class="font-bold">2</span></div>
+                    <div><span>Equipo de sonido Bluetooth (Belkin K62)</span><span class="font-bold">1</span></div>
+                    <div><span>Chimenea + Gel inflamable</span><span class="font-bold">1 / 1</span></div>
+                </div>
+            </div>
+
+            <!-- Quiosco BBQ -->
+            <div class="bg-white p-6 rounded-3xl card-shadow border border-stone-100">
+                <h3 class="text-[10px] font-bold text-stone-400 uppercase tracking-[0.2em] mb-3 flex items-center gap-2">
+                    <i data-lucide="flame" size="15" class="text-orange-700"></i> Quiosco BBQ (Con luz eléctrica)
+                </h3>
+                <div class="inventory-list">
+                    <div><span>Parrilla de hierro para BBQ</span><span class="font-bold">1</span></div>
+                    <div><span>Lavaplatos y baño propio</span><span class="font-bold">1 / 1</span></div>
+                    <div><span>Mesa con sillas</span><span class="font-bold">1 mesa / 5 sillas</span></div>
+                    <div><span>Bancas de madera fijas (3 puestos c/u)</span><span class="font-bold">4</span></div>
+                </div>
+                <div class="mt-4 bg-amber-50 p-3.5 rounded-2xl border border-amber-100 text-[11px] text-amber-950 leading-relaxed">
+                    <b>Recuerda:</b> La tarifa <b>NO incluye carbón para el BBQ</b>, guantes de calor ni insumos o utensilios adicionales para asado. Si tienes algún requerimiento especial, avísanos con anterioridad y haremos lo posible por conseguirlo.
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- TAB 3: ENTORNO (GUASCA, COMPRAS, RESTAURANTES Y PLANES)   -->
+        <!-- ========================================================= -->
+        <section id="tab-explora" class="hidden fade-in space-y-8">
+            <div>
+                <h2 class="text-3xl font-serif font-bold text-stone-900">Explora Guasca</h2>
+                <p class="text-xs text-stone-500 mt-1">Toca cualquier tarjeta para abrir la ruta directa en Google Maps.</p>
+            </div>
+
+            <!-- Caminata en la Finca -->
+            <div class="bg-emerald-900 text-white p-6 rounded-3xl card-shadow relative overflow-hidden">
+                <div class="relative z-10">
+                    <div class="flex items-center gap-2 text-emerald-200 text-[10px] font-bold uppercase tracking-widest mb-2">
+                        <i data-lucide="trees" size="15"></i> Sin salir de Santa Sofía
+                    </div>
+                    <h3 class="font-serif text-xl font-bold mb-1.5">21 Fanegadas para Caminar</h3>
+                    <p class="text-xs text-emerald-50/90 leading-relaxed">
+                        Puedes caminar y explorar libremente nuestros potreros y bosque alto andino. Recuerda cerrar siempre los portones y cercos por los animales de la finca.
+                    </p>
+                </div>
+                <i data-lucide="mountain" class="absolute -bottom-5 -right-5 text-white/10" size="110"></i>
+            </div>
+
+            <!-- Abastecimiento y Compras -->
+            <div>
+                <h3 class="text-[11px] font-bold text-stone-400 uppercase tracking-[0.2em] mb-3">Abastecimiento y Compras</h3>
+                <div class="space-y-3">
+                    <a href="https://maps.app.goo.gl/eHvXgGUKCviRuUpS7" target="_blank" rel="noopener" class="bg-white p-4 rounded-2xl card-shadow border border-stone-100 flex items-center gap-4 active:scale-[0.98] transition-all">
+                        <div class="bg-amber-50 p-3 rounded-xl text-amber-700 shrink-0"><i data-lucide="shopping-bag" size="20"></i></div>
+                        <div class="flex-1">
+                            <h4 class="font-bold text-sm text-stone-900">Tienda / Panadería en la Glorieta</h4>
+                            <p class="text-[11px] text-stone-500">Primera salida de la glorieta de entrada a Guasca. Víveres básicos, pan y cerveza.</p>
+                        </div>
+                        <i data-lucide="external-link" size="16" class="text-stone-300 shrink-0"></i>
+                    </a>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <a href="https://maps.app.goo.gl/UvevgGtcpJHnqenT6" target="_blank" rel="noopener" class="bg-white p-4 rounded-2xl card-shadow border border-stone-100 flex items-center justify-between active:scale-[0.98] transition-all">
+                            <div>
+                                <h4 class="font-bold text-sm text-stone-900">Tiendas D1</h4>
+                                <p class="text-[10px] text-stone-500">En el pueblo</p>
+                            </div>
+                            <i data-lucide="external-link" size="15" class="text-stone-400"></i>
+                        </a>
+                        <a href="https://maps.app.goo.gl/7cEjYm4CdmhvHQ5e9" target="_blank" rel="noopener" class="bg-white p-4 rounded-2xl card-shadow border border-stone-100 flex items-center justify-between active:scale-[0.98] transition-all">
+                            <div>
+                                <h4 class="font-bold text-sm text-stone-900">Tiendas ARA</h4>
+                                <p class="text-[10px] text-stone-500">En el pueblo</p>
+                            </div>
+                            <i data-lucide="external-link" size="15" class="text-stone-400"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Restaurantes -->
+            <div>
+                <h3 class="text-[11px] font-bold text-stone-400 uppercase tracking-[0.2em] mb-3">Restaurantes Recomendados</h3>
+                <div class="space-y-3">
+                    <a href="https://maps.app.goo.gl/A8k5R7Vm8Nv5VQmm8" target="_blank" rel="noopener" class="bg-white p-4 rounded-2xl card-shadow border border-stone-100 flex items-center gap-4 active:scale-[0.98] transition-all">
+                        <div class="bg-orange-50 p-3 rounded-xl text-orange-700 shrink-0"><i data-lucide="utensils" size="20"></i></div>
+                        <div class="flex-1">
+                            <h4 class="font-bold text-sm text-stone-900">A MANO</h4>
+                            <p class="text-[11px] text-stone-500">1,8 km • 4 min en carro. Cocina local de autor.</p>
+                        </div>
+                        <i data-lucide="external-link" size="16" class="text-stone-300 shrink-0"></i>
+                    </a>
+
+                    <a href="https://maps.app.goo.gl/eCjvDBhtHnNz6dvCA" target="_blank" rel="noopener" class="bg-white p-4 rounded-2xl card-shadow border border-stone-100 flex items-center gap-4 active:scale-[0.98] transition-all">
+                        <div class="bg-green-50 p-3 rounded-xl text-green-700 shrink-0"><i data-lucide="coffee" size="20"></i></div>
+                        <div class="flex-1">
+                            <h4 class="font-bold text-sm text-stone-900">Posada Café La Huerta</h4>
+                            <p class="text-[11px] text-stone-500">8,6 km • 15 min en carro. Desayunos y cocina campestre.</p>
+                        </div>
+                        <i data-lucide="external-link" size="16" class="text-stone-300 shrink-0"></i>
+                    </a>
+
+                    <a href="https://maps.app.goo.gl/vuLf9rYTVWrNTYGGA" target="_blank" rel="noopener" class="bg-white p-4 rounded-2xl card-shadow border border-stone-100 flex items-center gap-4 active:scale-[0.98] transition-all">
+                        <div class="bg-stone-100 p-3 rounded-xl text-stone-700 shrink-0"><i data-lucide="utensils" size="20"></i></div>
+                        <div class="flex-1">
+                            <h4 class="font-bold text-sm text-stone-900">Piqueteadero de Evaristo</h4>
+                            <p class="text-[11px] text-stone-500">8 km • 12 min en carro. Comida típica y sencilla.</p>
+                        </div>
+                        <i data-lucide="external-link" size="16" class="text-stone-300 shrink-0"></i>
+                    </a>
+
+                    <a href="https://maps.app.goo.gl/znmKJ2zWxbk7ZqUc8" target="_blank" rel="noopener" class="bg-white p-4 rounded-2xl card-shadow border border-stone-100 flex items-center gap-4 active:scale-[0.98] transition-all">
+                        <div class="bg-purple-50 p-3 rounded-xl text-purple-700 shrink-0"><i data-lucide="utensils" size="20"></i></div>
+                        <div class="flex-1">
+                            <h4 class="font-bold text-sm text-stone-900">Restaurante Isla Morada</h4>
+                            <p class="text-[11px] text-stone-500">Recomendado en la zona.</p>
+                        </div>
+                        <i data-lucide="external-link" size="16" class="text-stone-300 shrink-0"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Naturaleza y Aventura -->
+            <div>
+                <h3 class="text-[11px] font-bold text-stone-400 uppercase tracking-[0.2em] mb-3">Naturaleza y Aventura</h3>
+                <div class="space-y-3">
+                    <a href="https://maps.app.goo.gl/U1BRJaUZrb3T69k38" target="_blank" rel="noopener" class="bg-stone-800 text-white p-5 rounded-3xl flex justify-between items-center active:scale-[0.98] transition-all">
+                        <div>
+                            <h4 class="font-serif italic text-lg">Guatavita y Laguna de Tominé</h4>
+                            <p class="text-[11px] text-stone-300 mt-0.5">11 km • 15 min en carro</p>
+                        </div>
+                        <i data-lucide="external-link" size="18" class="opacity-60 shrink-0"></i>
+                    </a>
+
+                    <a href="https://maps.app.goo.gl/PyQjs1JUbVz19SxN8" target="_blank" rel="noopener" class="bg-emerald-900 text-white p-5 rounded-3xl flex justify-between items-center active:scale-[0.98] transition-all">
+                        <div>
+                            <h4 class="font-serif italic text-lg text-emerald-100">Reserva Biológica de Encenillo</h4>
+                            <p class="text-[11px] text-emerald-200/80 mt-0.5">16 km • 28 min en carro</p>
+                        </div>
+                        <i data-lucide="external-link" size="18" class="opacity-60 shrink-0"></i>
+                    </a>
+
+                    <a href="https://maps.app.goo.gl/5tAuUFcsNZPXppUw7" target="_blank" rel="noopener" class="bg-emerald-950 text-white p-5 rounded-3xl flex justify-between items-center active:scale-[0.98] transition-all">
+                        <div>
+                            <h4 class="font-serif italic text-lg text-emerald-200">Lagunas de Siecha</h4>
+                            <p class="text-[11px] text-emerald-200/75 mt-0.5">17,5 km • 45 min en carro</p>
+                        </div>
+                        <i data-lucide="external-link" size="18" class="opacity-60 shrink-0"></i>
+                    </a>
+
+                    <a href="https://maps.app.goo.gl/LGbeLH488A8Bu9JA8" target="_blank" rel="noopener" class="bg-stone-900 text-white p-5 rounded-3xl flex justify-between items-center active:scale-[0.98] transition-all">
+                        <div>
+                            <h4 class="font-serif italic text-lg text-amber-200">Laguna de El Dorado (Guatavita)</h4>
+                            <p class="text-[11px] text-stone-300 mt-0.5">26,5 km • 55 min en carro</p>
+                        </div>
+                        <i data-lucide="external-link" size="18" class="opacity-60 shrink-0"></i>
+                    </a>
+
+                    <a href="https://maps.app.goo.gl/jWfYDkzCszfHTDY1A" target="_blank" rel="noopener" class="bg-white p-4 rounded-2xl card-shadow border border-stone-100 flex items-center gap-4 active:scale-[0.98] transition-all">
+                        <div class="bg-sky-50 p-3 rounded-xl text-sky-700 shrink-0"><i data-lucide="wind" size="20"></i></div>
+                        <div class="flex-1">
+                            <h4 class="font-bold text-sm text-stone-900">Parapente Paraíso</h4>
+                            <p class="text-[11px] text-stone-500">Vuelo libre y parapente con motor en la zona.</p>
+                        </div>
+                        <i data-lucide="external-link" size="16" class="text-stone-300 shrink-0"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Otros Planes -->
+            <div class="bg-white p-6 rounded-3xl card-shadow border border-stone-100">
+                <h3 class="text-[10px] font-bold text-stone-400 uppercase tracking-[0.2em] mb-3 text-center">Más planes en Guasca</h3>
+                <div class="flex flex-wrap justify-center gap-2">
+                    <span class="bg-stone-100 text-stone-700 px-3 py-1.5 rounded-full text-[11px] font-medium">Cabalgatas</span>
+                    <span class="bg-stone-100 text-stone-700 px-3 py-1.5 rounded-full text-[11px] font-medium">Senderismo</span>
+                    <span class="bg-stone-100 text-stone-700 px-3 py-1.5 rounded-full text-[11px] font-medium">Aguas termales</span>
+                    <span class="bg-stone-100 text-stone-700 px-3 py-1.5 rounded-full text-[11px] font-medium">Parapente</span>
+                    <span class="bg-stone-100 text-stone-700 px-3 py-1.5 rounded-full text-[11px] font-medium">Pesca</span>
+                    <span class="bg-stone-100 text-stone-700 px-3 py-1.5 rounded-full text-[11px] font-medium">Avistamiento de aves</span>
+                    <span class="bg-stone-100 text-stone-700 px-3 py-1.5 rounded-full text-[11px] font-medium">Yoga</span>
+                    <span class="bg-stone-100 text-stone-700 px-3 py-1.5 rounded-full text-[11px] font-medium">Rutas de bicicleta</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- TAB 4: LEGADO (HISTORIA DE LA CASA Y TERRITORIO MUISCA)   -->
+        <!-- ========================================================= -->
+        <section id="tab-historia" class="hidden fade-in space-y-6">
+            <div class="text-center">
+                <span class="text-[10px] font-bold uppercase tracking-[0.25em] text-orange-800 bg-orange-50 px-4 py-1.5 rounded-full">Nuestra Historia</span>
+                <h2 class="text-3xl font-serif font-bold mt-4 mb-2 italic text-stone-900">Bienvenidxs a Santa Sofía</h2>
+                <p class="text-xs text-stone-600 leading-relaxed max-w-md mx-auto">
+                    Los cimientos originales de la casa colonial datan de finales del <b>siglo XIX</b> y la estructura actual fue construida durante el <b>2003</b>.
+                </p>
+            </div>
+
+            <!-- Foto de la Sala Colonial -->
+            <div class="rounded-3xl overflow-hidden card-shadow border border-stone-200 img-skeleton">
+                <img
+                    src="sala.jpeg"
+                    data-base="sala"
+                    data-hide-on-fail="true"
+                    alt="Sala colonial y vitrales de Santa Sofía"
+                    loading="lazy"
+                    onerror="handleImageError(this)"
+                    class="w-full h-60 object-cover"
+                >
+            </div>
+
+            <!-- Territorio Sagrado Muisca -->
+            <div class="bg-stone-800 text-stone-100 p-7 rounded-3xl card-shadow relative overflow-hidden space-y-4">
+                <div class="relative z-10 space-y-3.5 text-xs leading-relaxed text-stone-200">
+                    <h3 class="font-serif text-2xl italic text-orange-200">Territorio Sagrado Muisca</h3>
+                    <p>
+                        Santa Sofía se encuentra en el municipio de <b>Guasca</b>, territorio que pertenecía al pueblo indígena Muisca bajo el mandato del <b>Cacique de Guatavita</b>.
+                    </p>
+                    <p>
+                        En época prehispánica, los caminos que conectaban las lagunas de los páramos con observatorios y templos estaban sembrados con figuras de <b>Tumbaga</b> (aleación de oro y cobre). Los Muiscas las enterraban a los costados buscando protección y como gesto de agradecimiento a la Tierra: al devolver oro y cobre trabajados a mano, agradecían las riquezas que el sol y el agua les brindaban en abundancia.
+                    </p>
+                    <p>
+                        Los cerros que disfrutas por la vista nor-oriental de la casa hacen parte de reservas forestales e indígenas y de la misteriosa laguna de <b>La Leyenda de El Dorado</b>, donde aún hoy se congregan pueblos indígenas sobrevivientes para realizar ceremonias protegidas a lo largo de los siglos.
+                    </p>
+                </div>
+                <i data-lucide="mountain" class="absolute -bottom-6 -right-6 text-white/5" size="150"></i>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="text-center pt-12 pb-6 opacity-35 text-[9px] uppercase tracking-[0.45em] font-bold">
+        Finca Santa Sofía • Guasca
     </footer>
 
-    <!-- NAVBAR INFERIOR -->
-    <nav class="fixed bottom-0 left-0 right-0 glass-nav border-t border-stone-200 flex justify-around p-5 z-50">
-        <button onclick="showTab('historia')" id="btn-historia" class="flex flex-col items-center gap-1 active-tab">
-            <i data-lucide="scroll" size="22"></i>
-            <span class="text-[9px] font-bold uppercase tracking-tighter">Legado</span>
+    <!-- BARRA DE NAVEGACIÓN INFERIOR -->
+    <nav class="fixed bottom-0 left-0 right-0 glass-nav border-t border-stone-200 flex justify-around z-50 shadow-[0_-6px_20px_rgba(0,0,0,0.06)]">
+        <button onclick="showTab('guia')" id="btn-guia" class="flex-1 flex flex-col items-center py-3.5 gap-1 active-tab transition-all">
+            <i data-lucide="book-open" size="21"></i>
+            <span class="text-[9px] font-bold uppercase tracking-wider">Guía</span>
         </button>
-        <button onclick="showTab('guia')" id="btn-guia" class="flex flex-col items-center gap-1 text-stone-400">
-            <i data-lucide="droplets" size="22"></i>
-            <span class="text-[9px] font-bold uppercase tracking-tighter">Guía</span>
+        <button onclick="showTab('inventario')" id="btn-inventario" class="flex-1 flex flex-col items-center py-3.5 gap-1 text-stone-400 transition-all">
+            <i data-lucide="archive" size="21"></i>
+            <span class="text-[9px] font-bold uppercase tracking-wider">Dotación</span>
         </button>
-        <button onclick="showTab('inventario')" id="btn-inventario" class="flex flex-col items-center gap-1 text-stone-400">
-            <i data-lucide="archive" size="22"></i>
-            <span class="text-[9px] font-bold uppercase tracking-tighter">Dotación</span>
+        <button onclick="showTab('explora')" id="btn-explora" class="flex-1 flex flex-col items-center py-3.5 gap-1 text-stone-400 transition-all">
+            <i data-lucide="compass" size="21"></i>
+            <span class="text-[9px] font-bold uppercase tracking-wider">Entorno</span>
         </button>
-        <button onclick="showTab('explora')" id="btn-explora" class="flex flex-col items-center gap-1 text-stone-400">
-            <i data-lucide="map" size="22"></i>
-            <span class="text-[9px] font-bold uppercase tracking-tighter">Entorno</span>
+        <button onclick="showTab('historia')" id="btn-historia" class="flex-1 flex flex-col items-center py-3.5 gap-1 text-stone-400 transition-all">
+            <i data-lucide="scroll" size="21"></i>
+            <span class="text-[9px] font-bold uppercase tracking-wider">Legado</span>
         </button>
     </nav>
 
     <script>
         lucide.createIcons();
 
-        function handleImageError(img, baseName) {
-            const fallbacks = {
-                fachada: [
-                    'fachada.jpeg',
-                    'fachada.jpg',
-                    'fachada.png',
-                    'Fachada.jpeg',
-                    'Fachada.jpg',
-                    'https://images.unsplash.com/photo-1585544314038-a0d3769d0193?auto=format&fit=crop&q=80&w=1200'
-                ],
-                sala: [
-                    'sala.jpeg',
-                    'sala.jpg',
-                    'sala.png',
-                    'Sala.jpeg',
-                    'Sala.jpg',
-                    'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=1200'
-                ]
-            };
+        const TABS = ['guia', 'inventario', 'explora', 'historia'];
 
-            const list = fallbacks[baseName] || [];
-            let step = parseInt(img.dataset.step || '0', 10);
-            
-            if (step < list.length - 1) {
-                step++;
-                img.dataset.step = step;
-                img.src = list[step];
-            } else {
+        function showTab(tabId) {
+            TABS.forEach(id => {
+                const section = document.getElementById('tab-' + id);
+                const button = document.getElementById('btn-' + id);
+                if (section) section.classList.add('hidden');
+                if (button) {
+                    button.classList.remove('active-tab');
+                    button.classList.add('text-stone-400');
+                }
+            });
+
+            const activeSection = document.getElementById('tab-' + tabId);
+            const activeButton = document.getElementById('btn-' + tabId);
+            if (activeSection) activeSection.classList.remove('hidden');
+            if (activeButton) {
+                activeButton.classList.add('active-tab');
+                activeButton.classList.remove('text-stone-400');
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function handleImageError(img) {
+            const base = img.dataset.base;
+            if (!base) return;
+            const cap = base.charAt(0).toUpperCase() + base.slice(1);
+            const candidates = [
+                base + '.jpg',
+                cap + '.jpeg',
+                cap + '.jpg',
+                base + '.png'
+            ];
+            const idx = parseInt(img.dataset.tryIndex || '0', 10);
+            if (idx < candidates.length) {
+                img.dataset.tryIndex = String(idx + 1);
+                img.src = candidates[idx];
+            } else if (img.dataset.fallback) {
                 img.onerror = null;
+                img.src = img.dataset.fallback;
+            } else if (img.dataset.hideOnFail === 'true') {
+                img.onerror = null;
+                if (img.parentElement) img.parentElement.classList.add('hidden');
             }
         }
 
-        function showTab(tabId) {
-            ['historia', 'guia', 'inventario', 'explora'].forEach(id => {
-                document.getElementById('tab-' + id)?.classList.add('hidden');
-                document.getElementById('btn-' + id)?.classList.remove('active-tab');
-                document.getElementById('btn-' + id)?.classList.add('text-stone-400');
-            });
-            
-            const selectedTab = document.getElementById('tab-' + tabId);
-            if (selectedTab) selectedTab.classList.remove('hidden');
-            
-            const selectedBtn = document.getElementById('btn-' + tabId);
-            if (selectedBtn) {
-                selectedBtn.classList.add('active-tab');
-                selectedBtn.classList.remove('text-stone-400');
-            }
-            window.scrollTo({top: 0, behavior: 'smooth'});
+        function showToast() {
+            const toast = document.getElementById('toast');
+            toast.style.opacity = '1';
+            toast.style.transform = 'translate(-50%, 0)';
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translate(-50%, -10px)';
+            }, 2600);
         }
 
         function copyWifi() {
-            const pass = "3114409609";
-            navigator.clipboard.writeText(pass).then(() => {
-                const label = document.getElementById('wifi-label');
-                label.innerText = "¡COPIADO!";
-                label.style.color = "#2E7D32";
-                setTimeout(() => { label.innerText = pass; label.style.color = "#4A3728"; }, 2000);
-            }).catch(() => {
-                alert("Wi-Fi: " + pass);
-            });
+            const pass = '3114409609';
+            const label = document.getElementById('wifi-label');
+            const onSuccess = () => {
+                label.innerText = '¡Copiado!';
+                label.classList.replace('text-orange-700', 'text-emerald-700');
+                showToast();
+                setTimeout(() => {
+                    label.innerText = pass;
+                    label.classList.replace('text-emerald-700', 'text-orange-700');
+                }, 2200);
+            };
+
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(pass).then(onSuccess).catch(() => fallbackCopy(pass, onSuccess));
+            } else {
+                fallbackCopy(pass, onSuccess);
+            }
+        }
+
+        function fallbackCopy(text, callback) {
+            const area = document.createElement('textarea');
+            area.value = text;
+            area.style.position = 'fixed';
+            area.style.opacity = '0';
+            document.body.appendChild(area);
+            area.select();
+            try {
+                document.execCommand('copy');
+                callback();
+            } catch (e) {
+                alert('Red: finca santa sofía\nClave Wi-Fi: ' + text);
+            }
+            document.body.removeChild(area);
         }
     </script>
 </body>
